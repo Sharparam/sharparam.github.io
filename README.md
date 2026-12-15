@@ -14,9 +14,12 @@ pnpm dev
 
 `nix build` builds the site as a package into `./result/`, this is used by the CI for deployment.
 
-For now, the flake pins a hardcoded hash of the pnpm dependencies (`pnpmDeps.hash` in `flake.nix`),
-so after changing `pnpm-lock.yaml`, it needs to be manually updated by running a Nix build
-and copying the correct hash from the error message.
+The flake pins a hash of the pnpm dependencies (`pnpmDeps.hash` in `flake.nix`),
+so after changing `pnpm-lock.yaml`, it needs to be updated. In the devshell, run:
+
+```sh
+nix-update --flake --version=skip default
+```
 
 ## Commands
 

@@ -62,9 +62,9 @@
               inherit (finalAttrs) pname version src;
               inherit pnpm;
               fetcherVersion = 5;
-              # Update whenever pnpm-lock.yaml changes: set to lib.fakeHash,
-              # run `nix build`, and copy the hash from the error message.
-              hash = lib.fakeHash;
+              # Update when pnpm-lock.yaml changes:
+              #   nix-update --flake --version=skip default
+              hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
             };
 
             env.ASTRO_TELEMETRY_DISABLED = "1";
@@ -96,6 +96,7 @@
             packages = [
               nodejs
               pnpm
+              pkgs.nix-update
             ];
           };
         }
