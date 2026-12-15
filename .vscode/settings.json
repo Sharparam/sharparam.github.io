@@ -5,6 +5,10 @@
   },
   "typescript.tsdk": "node_modules/typescript/lib",
   "astro.language-server.ls-path": "node_modules/@astrojs/language-server/bin/nodeServer.js",
+  "[nix]": {
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "file"
+  },
   "[json]": {
     "editor.formatOnPaste": true,
     "editor.formatOnSave": true,
