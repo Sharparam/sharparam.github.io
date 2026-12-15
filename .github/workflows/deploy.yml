@@ -18,9 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Configure
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Install Nix
         uses: cachix/install-nix-action@v32
       - name: Build
@@ -34,9 +34,11 @@ jobs:
             echo "::warning title=Invalid file permissions automatically fixed::$line"
           done
       - name: Upload
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist/
+          # Needed for .well-known
+          include-hidden-files: true
   deploy:
     environment:
       name: github-pages
@@ -49,7 +51,7 @@ jobs:
     steps:
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
   deploy_ssh:
     environment:
       name: solaire
@@ -66,7 +68,7 @@ jobs:
           echo "${{ secrets.SSH_KNOWN_HOSTS }}" >> ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
       - name: Download artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: github-pages
       - name: Extract artifact
