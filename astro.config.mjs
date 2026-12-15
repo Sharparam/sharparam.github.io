@@ -6,7 +6,7 @@ import sitemap from "@astrojs/sitemap";
 import ctpLatte from "@catppuccin/vscode/themes/latte.json";
 import ctpFrappe from "@catppuccin/vscode/themes/frappe.json";
 
-import sentry from "@sentry/astro";
+import sentry from "@sentry/astro/integration";
 import spotlightjs from "@spotlightjs/astro";
 
 const integrations = [mdx(), sitemap()];
@@ -20,18 +20,19 @@ if (process.env.NODE_ENV !== "production") {
 export default defineConfig({
   site: "https://sharparam.com",
   integrations: integrations,
+  // Astro 7 defaults to "jsx", which strips whitespace between text and inline
+  // elements (e.g. "work at <a>GitHub</a>" -> "work atGitHub") in .astro prose.
+  compressHTML: true,
   build: {
-    inlineStylesheets: "never"
+    inlineStylesheets: "never",
   },
   markdown: {
     syntaxHighlight: "shiki",
     shikiConfig: {
-      // theme: ctpFrappe
-      experimentalThemes: {
+      themes: {
         light: ctpLatte,
-        dark: ctpFrappe
-      }
-      // themes: [ctpLatte, ctpFrappe]
-    }
-  }
+        dark: ctpFrappe,
+      },
+    },
+  },
 });

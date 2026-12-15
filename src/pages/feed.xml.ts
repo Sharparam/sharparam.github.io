@@ -10,17 +10,16 @@ export async function GET(context: APIContext) {
     title: site.title,
     description: site.description,
     site: context.site || "https://localhost:4321",
-    items: posts.map(post => {
+    items: posts.map((post) => {
       const { path } = getBlogParams(post);
-      post.render();
       return {
         title: post.data.title,
         pubDate: post.data.pubDate,
         description: post.data.description,
-        link: `/blog/${path}/`
+        link: `/blog/${path}/`,
       };
     }),
     customData: "<language>en-us</language>",
-    stylesheet: "/rss/pretty-feed-v3.xsl"
+    stylesheet: "/rss/pretty-feed-v3.xsl",
   });
 }
