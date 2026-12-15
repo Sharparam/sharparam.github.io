@@ -6,15 +6,7 @@ import sitemap from "@astrojs/sitemap";
 import ctpLatte from "@catppuccin/vscode/themes/latte.json";
 import ctpFrappe from "@catppuccin/vscode/themes/frappe.json";
 
-import sentry from "@sentry/astro/integration";
-import spotlightjs from "@spotlightjs/astro";
-
 const integrations = [mdx(), sitemap()];
-
-if (process.env.NODE_ENV !== "production") {
-  integrations.push(sentry());
-  integrations.push(spotlightjs());
-}
 
 // https://astro.build/config
 export default defineConfig({
