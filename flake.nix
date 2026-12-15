@@ -14,19 +14,88 @@
         func:
         lib.genAttrs systems (
           system:
-          func {
-            inherit system;
+          let
             pkgs = nixpkgs.legacyPackages.${system};
+          in
+          func {
+            inherit system pkgs;
+            # Shared by the package and the dev shell.
+            nodejs = pkgs.nodejs_26;
+            pnpm = pkgs.pnpm;
           }
         );
     in
     {
+      packages = forAllSystems (
+        {
+          pkgs,
+          nodejs,
+          pnpm,
+          ...
+        }:
+        {
+          default = pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
+            pname = "sharparam-site";
+            version = (lib.importJSON ./package.json).version;
+
+            # Only list things required for the site,
+            # to avoid unnecessary rebuilds.
+            src = lib.fileset.toSource {
+              root = ./.;
+              fileset = lib.fileset.unions [
+                ./package.json
+                ./pnpm-lock.yaml
+                ./astro.config.mjs
+                ./tsconfig.json
+                ./src
+                ./public
+              ];
+            };
+
+            nativeBuildInputs = [
+              nodejs
+              pnpm
+              pkgs.pnpmConfigHook
+            ];
+
+            pnpmDeps = pkgs.fetchPnpmDeps {
+              inherit (finalAttrs) pname version src;
+              inherit pnpm;
+              fetcherVersion = 5;
+              # Update whenever pnpm-lock.yaml changes: set to lib.fakeHash,
+              # run `nix build`, and copy the hash from the error message.
+              hash = lib.fakeHash;
+            };
+
+            env.ASTRO_TELEMETRY_DISABLED = "1";
+
+            buildPhase = ''
+              runHook preBuild
+              pnpm build
+              runHook postBuild
+            '';
+
+            installPhase = ''
+              runHook preInstall
+              cp -r dist $out
+              runHook postInstall
+            '';
+          });
+        }
+      );
+
       devShells = forAllSystems (
-        { pkgs, ... }: {
+        {
+          pkgs,
+          nodejs,
+          pnpm,
+          ...
+        }:
+        {
           default = pkgs.mkShell {
             packages = [
-              pkgs.nodejs_26
-              pkgs.pnpm
+              nodejs
+              pnpm
             ];
           };
         }

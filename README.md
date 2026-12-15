@@ -1,9 +1,22 @@
 # sharparam.github.io
 
+## Development
+
+This repo is a flake, so the environment to develop on the site can be done with the devshell: `nix develop`.
+Direnv will also load it automatically (but it has to be trusted first with `direnv allow`).
+
 ```sh
+nix develop
+# In the devshell:
 pnpm install
 pnpm dev
 ```
+
+`nix build` builds the site as a package into `./result/`, this is used by the CI for deployment.
+
+For now, the flake pins a hardcoded hash of the pnpm dependencies (`pnpmDeps.hash` in `flake.nix`),
+so after changing `pnpm-lock.yaml`, it needs to be manually updated by running a Nix build
+and copying the correct hash from the error message.
 
 ## Commands
 

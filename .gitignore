@@ -3,6 +3,7 @@
 
 # build output
 dist/
+result
 _site/
 
 # generated types
