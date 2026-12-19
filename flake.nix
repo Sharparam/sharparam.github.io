@@ -64,7 +64,7 @@
               fetcherVersion = 5;
               # Update when pnpm-lock.yaml changes:
               #   nix-update --flake --version=skip default
-              hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+              hash = "sha256-vM7V2jIgWZhfsTclb4/EPB2Z5D6/BDsWX4IhX1R+1pw=";
             };
 
             env.ASTRO_TELEMETRY_DISABLED = "1";
